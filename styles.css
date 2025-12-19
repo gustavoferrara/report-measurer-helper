@@ -1,0 +1,159 @@
+:root {
+  color-scheme: dark;
+  --accent: #58a6ff;
+  --accent-2: #3fb950;
+  --text-muted: rgba(255, 255, 255, 0.7);
+  --hud-bg: rgba(5, 10, 20, 0.62);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #f6f8fa;
+  background: transparent;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.workspace {
+  position: fixed;
+  inset: 0;
+  cursor: crosshair;
+  z-index: 1;
+}
+
+.workspace::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 40px);
+  pointer-events: none;
+}
+
+.hud {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--hud-bg);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0.9rem;
+  padding: 0.75rem 1rem;
+  width: min(90vw, 440px);
+  z-index: 2;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.hud h1 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.hud p {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.hud-section {
+  margin-bottom: 0.6rem;
+}
+
+.hud-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.hud-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+button {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+button:hover {
+  border-color: rgba(88, 166, 255, 0.9);
+  color: var(--accent);
+}
+
+.hud-close {
+  border-color: rgba(255, 99, 99, 0.5);
+  background: rgba(255, 63, 63, 0.12);
+}
+
+.hud-close:hover {
+  border-color: rgba(255, 120, 120, 0.9);
+  color: #ff8787;
+}
+
+.status {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.readout {
+  margin-top: 0.5rem;
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.9rem;
+}
+
+.selection {
+  position: absolute;
+  border: 2px solid var(--accent);
+  background: rgba(88, 166, 255, 0.08);
+  border-radius: 0.35rem;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(13, 17, 23, 0.6);
+  z-index: 1;
+}
+
+.selection::after {
+  content: attr(data-label);
+  position: absolute;
+  top: -1.7rem;
+  left: 0;
+  padding: 0.1rem 0.5rem;
+  background: rgba(13, 17, 23, 0.85);
+  color: #f6f8fa;
+  font-size: 0.75rem;
+  border-radius: 0.35rem;
+  white-space: nowrap;
+}
+
+.selection-base {
+  border-color: var(--accent);
+  border: none;
+  background: rgba(88, 166, 255, 0.12);
+}
+
+.selection-measure {
+  border-color: var(--accent-2);
+  border: none;
+  background: rgba(63, 185, 80, 0.15);
+}
+
+.selection-measure::after {
+  background: rgba(5, 90, 40, 0.9);
+}

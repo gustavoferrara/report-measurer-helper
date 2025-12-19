@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Report Measurer Helper</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="workspace" class="workspace" tabindex="0"></div>
+    <section class="hud">
+      <div class="hud-section">
+        <h1>Report Measurer Helper</h1>
+        <p>Draw a base rectangle, then draw another within the overlay to see its relative percentage.</p>
+      </div>
+      <div class="hud-controls">
+        <span id="statusText" class="status">Select a base area</span>
+        <div class="hud-buttons">
+          <button id="resetBtn" type="button">Reset base</button>
+          <button id="closeBtn" class="hud-close" type="button" aria-label="Exit overlay">Exit</button>
+        </div>
+      </div>
+      <div class="readout" id="readout">
+        <span id="readoutLabel">Define a base rectangle by dragging anywhere on the screen.</span>
+      </div>
+    </section>
+    <script src="renderer.js"></script>
+  </body>
+</html>

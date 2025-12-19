@@ -1,0 +1,16 @@
+{
+  "name": "report-measurer-helper",
+  "version": "0.1.0",
+  "description": "Lightweight Electron helper for measuring screen subsections relative to a reference area.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.3.1",
+    "electron-builder": "^26.0.12"
+  }
+}
